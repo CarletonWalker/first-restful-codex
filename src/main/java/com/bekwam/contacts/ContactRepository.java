@@ -1,4 +1,4 @@
-package com.example.contacts;
+package com.bekwam.contacts;
 
 import io.quarkus.runtime.StartupEvent;
 import jakarta.enterprise.context.ApplicationScoped;

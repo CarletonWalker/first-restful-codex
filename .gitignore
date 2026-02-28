@@ -9,3 +9,5 @@
 .settings/
 .vscode/
 .DS_Store
+/quarkus-dev.out.log
+/quarkus-dev.err.log

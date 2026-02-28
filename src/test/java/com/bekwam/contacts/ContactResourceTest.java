@@ -1,4 +1,4 @@
-package com.example.contacts;
+package com.bekwam.contacts;
 
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;

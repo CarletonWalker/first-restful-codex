@@ -1,4 +1,4 @@
-package com.example.contacts;
+package com.bekwam.contacts;
 
 public class Contact {
     private Long id;

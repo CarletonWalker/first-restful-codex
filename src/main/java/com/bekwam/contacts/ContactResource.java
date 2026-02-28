@@ -1,4 +1,4 @@
-package com.example.contacts;
+package com.bekwam.contacts;
 
 import jakarta.inject.Inject;
 import jakarta.ws.rs.Consumes;
