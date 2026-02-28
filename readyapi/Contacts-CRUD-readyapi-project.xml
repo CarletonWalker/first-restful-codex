@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project activeEnvironment="Default environment" name="Contacts CRUD ReadyAPI Project" resourceRoot="" defaultScriptLanguage="Groovy" soapui-version="5.7.0" abortOnError="false" runType="SEQUENTIAL" id="fb741f58-9737-46b5-8c1a-34faa1ab7dc8" encryptionMode="Not encrypted" projectVersion="" updated="3.65.0 2026-01-22T10:17:35Z" xmlns:con="http://eviware.com/soapui/config" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <con:settings/>
+  <con:interface xsi:type="con:RestService" wadlVersion="http://wadl.dev.java.net/2009/02" name="ContactsService" type="rest" basePath="" id="0d9637d7-6658-40ff-b920-081205b8fe8b" lastUpdated="2026-02-28T13:09:13.061-05:00">
+    <con:settings/>
+    <con:definitionCache type="TEXT" rootPart=""/>
+    <con:endpoints>
+      <con:endpoint>${#Project#baseUrl}</con:endpoint>
+    </con:endpoints>
+    <con:resource name="contacts" path="/contacts" id="6a019d0f-3988-4e68-9912-fddd4a83e8fc">
+      <con:settings/>
+      <con:parameters/>
+      <con:method name="ListContacts" method="GET" id="07fbd198-7914-443a-804f-f095d85ad5fa">
+        <con:settings/>
+        <con:parameters/>
+        <con:representation type="RESPONSE">
+          <con:mediaType>application/json;charset=UTF-8</con:mediaType>
+          <con:status>200</con:status>
+          <con:params/>
+          <con:element>Response</con:element>
+        </con:representation>
+        <con:request name="ListContactsRequest" mediaType="application/json" sslKeystore="" id="595907a0-5ef6-49c3-bfde-0cfdd2b22e42">
+          <con:settings>
+            <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+          </con:settings>
+          <con:endpoint>${#Project#baseUrl}</con:endpoint>
+          <con:request/>
+          <con:credentials>
+            <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+            <con:authType>No Authorization</con:authType>
+          </con:credentials>
+          <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+          <con:jmsPropertyConfig/>
+          <con:parameters/>
+        </con:request>
+      </con:method>
+      <con:method name="CreateContact" method="POST" id="1cc161e5-f89b-4df4-bcc7-ac708269aad4">
+        <con:settings/>
+        <con:parameters/>
+        <con:request name="CreateContactRequest" mediaType="application/json" sslKeystore="" id="e8f8da24-e76b-4209-bdc7-cf1652297034">
+          <con:settings>
+            <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+          </con:settings>
+          <con:endpoint>${#Project#baseUrl}</con:endpoint>
+          <con:request>{
+  "firstName": "Ada",
+  "lastName": "Lovelace",
+  "email": "ada.lovelace@example.com",
+  "address1": "100 Main St",
+  "address2": "Suite 200",
+  "city": "Arlington",
+  "state": "VA",
+  "zip": "22201",
+  "country": "US",
+  "phone": "555-0100"
+}</con:request>
+          <con:credentials>
+            <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+            <con:authType>No Authorization</con:authType>
+          </con:credentials>
+          <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+          <con:jmsPropertyConfig/>
+          <con:parameters/>
+        </con:request>
+      </con:method>
+    </con:resource>
+    <con:resource name="contactById" path="/contacts/{id}" id="aa482de5-eb62-4b3a-b507-73ed72d84da6">
+      <con:settings/>
+      <con:parameters>
+        <con:parameter>
+          <con:name>id</con:name>
+          <con:value>1</con:value>
+          <con:style>TEMPLATE</con:style>
+          <con:default>1</con:default>
+        </con:parameter>
+      </con:parameters>
+      <con:method name="GetContactById" method="GET" id="c7970744-f1f4-4083-8199-ce231ce1f614">
+        <con:settings/>
+        <con:parameters/>
+        <con:request name="GetContactByIdRequest" mediaType="application/json" sslKeystore="" id="0c44ecb2-5a9b-49c0-99a1-a26a24442e98">
+          <con:settings>
+            <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+          </con:settings>
+          <con:endpoint>${#Project#baseUrl}</con:endpoint>
+          <con:request/>
+          <con:credentials>
+            <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+            <con:authType>No Authorization</con:authType>
+          </con:credentials>
+          <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+          <con:jmsPropertyConfig/>
+          <con:parameters>
+            <con:entry key="id" value="${#TestCase#contactId}"/>
+          </con:parameters>
+        </con:request>
+      </con:method>
+      <con:method name="UpdateContact" method="PUT" id="c8ceee46-d5ae-4980-bde4-adaace27f09f">
+        <con:settings/>
+        <con:parameters/>
+        <con:request name="UpdateContactRequest" mediaType="application/json" sslKeystore="" id="0062f984-0908-40c6-9dbf-191e59f68a99">
+          <con:settings>
+            <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+          </con:settings>
+          <con:endpoint>${#Project#baseUrl}</con:endpoint>
+          <con:request>{
+  "firstName": "Ada",
+  "lastName": "Lovelace",
+  "email": "ada.lovelace@example.com",
+  "address1": "100 Main St",
+  "address2": "Suite 200",
+  "city": "Princeton",
+  "state": "NJ",
+  "zip": "08540",
+  "country": "US",
+  "phone": "555-0199"
+}</con:request>
+          <con:credentials>
+            <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+            <con:authType>No Authorization</con:authType>
+          </con:credentials>
+          <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+          <con:jmsPropertyConfig/>
+          <con:parameters>
+            <con:entry key="id" value="${#TestCase#contactId}"/>
+          </con:parameters>
+        </con:request>
+      </con:method>
+      <con:method name="DeleteContact" method="DELETE" id="0a6323c8-039d-4059-9317-8b4772f35a80">
+        <con:settings/>
+        <con:parameters/>
+        <con:request name="DeleteContactRequest" mediaType="application/json" sslKeystore="" id="4b7f5846-94fe-417f-8b0c-b0ef92839bcb">
+          <con:settings>
+            <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+          </con:settings>
+          <con:endpoint>${#Project#baseUrl}</con:endpoint>
+          <con:request/>
+          <con:credentials>
+            <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+            <con:authType>No Authorization</con:authType>
+          </con:credentials>
+          <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+          <con:jmsPropertyConfig/>
+          <con:parameters>
+            <con:entry key="id" value="${#TestCase#contactId}"/>
+          </con:parameters>
+        </con:request>
+      </con:method>
+    </con:resource>
+  </con:interface>
+  <con:testSuite name="Contacts CRUD Suite" id="a3d16bca-58db-47b1-88bb-af9006a2e380">
+    <con:description>Endpoint tests for Contacts REST service.</con:description>
+    <con:settings/>
+    <con:runType>SEQUENTIAL</con:runType>
+    <con:testCase failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Contacts CRUD Flow" searchProperties="true" id="e58ab4d1-c370-44fe-8e4c-80b38f1045a1" timeout="0" wsrmEnabled="false" wsrmVersion="1.0" wsrmAckTo="" amfAuthorisation="false" amfEndpoint="" amfLogin="" amfPassword="">
+      <con:settings/>
+      <con:testStep type="restrequest" name="ListContactsInitially" id="a3380d82-5c9e-4796-a705-8aa9455b2a92">
+        <con:settings/>
+        <con:config service="ContactsService" resourcePath="/contacts" methodName="ListContacts" xsi:type="con:RestRequestStep">
+          <con:restRequest name="ListContactsInitially" mediaType="application/json" sslKeystore="" id="a4404f84-3b4c-49bb-8627-416434fa0775">
+            <con:settings>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+            </con:settings>
+            <con:endpoint>${#Project#baseUrl}</con:endpoint>
+            <con:request/>
+            <con:originalUri>http://localhost/contacts</con:originalUri>
+            <con:assertion type="Valid HTTP Status Codes" name="Status 200" id="ab0b87bc-fd44-4632-b4da-45057c88f61b">
+              <con:settings/>
+              <con:configuration>
+                <codes>200</codes>
+              </con:configuration>
+            </con:assertion>
+            <con:assertion type="GroovyScriptAssertion" name="Response Is Array" id="e0a6366f-89bb-419d-ab43-c07d4a14576c">
+              <con:configuration>
+                <scriptText>import groovy.json.JsonSlurper
+def payload = new JsonSlurper().parseText(messageExchange.responseContent)
+assert payload instanceof List</scriptText>
+              </con:configuration>
+            </con:assertion>
+            <con:credentials>
+              <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+              <con:authType>No Authorization</con:authType>
+            </con:credentials>
+            <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+            <con:jmsPropertyConfig/>
+            <con:parameters/>
+          </con:restRequest>
+        </con:config>
+      </con:testStep>
+      <con:testStep type="restrequest" name="CreateContact" id="6a2c7809-74b4-4382-a9f2-61d8fa6d4c33">
+        <con:settings/>
+        <con:config service="ContactsService" resourcePath="/contacts" methodName="CreateContact" xsi:type="con:RestRequestStep">
+          <con:restRequest name="CreateContact" mediaType="application/json" sslKeystore="" id="13b336d9-a62c-4439-bd4d-82c22903234f" postQueryString="false">
+            <con:settings>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+            </con:settings>
+            <con:endpoint>${#Project#baseUrl}</con:endpoint>
+            <con:request>{
+  "firstName": "Ada",
+  "lastName": "Lovelace",
+  "email": "ada.lovelace@example.com",
+  "address1": "100 Main St",
+  "address2": "Suite 200",
+  "city": "Arlington",
+  "state": "VA",
+  "zip": "22201",
+  "country": "US",
+  "phone": "555-0100"
+}</con:request>
+            <con:originalUri>http://localhost/contacts</con:originalUri>
+            <con:assertion type="Valid HTTP Status Codes" name="Status 201" id="9fa4e2ed-2a16-4a9d-894a-692621bbb6be">
+              <con:settings/>
+              <con:configuration>
+                <codes>201</codes>
+              </con:configuration>
+            </con:assertion>
+            <con:assertion type="GroovyScriptAssertion" name="Created Payload Check" id="ed9f542a-6f86-42d8-acc7-22a02bafc1d0">
+              <con:configuration>
+                <scriptText>import groovy.json.JsonSlurper
+def json = new JsonSlurper().parseText(messageExchange.responseContent)
+assert json.id != null
+assert json.firstName == 'Ada'
+assert json.lastName == 'Lovelace'</scriptText>
+              </con:configuration>
+            </con:assertion>
+            <con:credentials>
+              <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+              <con:authType>No Authorization</con:authType>
+            </con:credentials>
+            <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+            <con:jmsPropertyConfig/>
+            <con:parameters/>
+          </con:restRequest>
+        </con:config>
+      </con:testStep>
+      <con:testStep type="groovy" name="CaptureContactId" id="8ffad5d8-366f-4f25-92fb-6cd6107c58b6">
+        <con:settings/>
+        <con:config>
+          <script>import groovy.json.JsonSlurper
+def responseText = context.expand('${CreateContact#Response}')
+assert responseText != null &amp;&amp; responseText.trim()
+def payload = new JsonSlurper().parseText(responseText)
+assert payload.id != null
+testRunner.testCase.setPropertyValue('contactId', payload.id.toString())</script>
+        </con:config>
+      </con:testStep>
+      <con:testStep type="restrequest" name="GetContactById" id="56c605ff-96c6-4fa8-9227-fe9d6f29658c">
+        <con:settings/>
+        <con:config service="ContactsService" resourcePath="/contacts/{id}" methodName="GetContactById" xsi:type="con:RestRequestStep">
+          <con:restRequest name="GetContactById" mediaType="application/json" sslKeystore="" id="7d2d6543-1a0d-4162-9f5c-eed6c7705be1">
+            <con:settings>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+            </con:settings>
+            <con:endpoint>${#Project#baseUrl}</con:endpoint>
+            <con:request/>
+            <con:originalUri>http://localhost/contacts/1</con:originalUri>
+            <con:assertion type="Valid HTTP Status Codes" name="Status 200" id="884ad674-81e6-4ff7-ae1f-fc4df9136c3e">
+              <con:settings/>
+              <con:configuration>
+                <codes>200</codes>
+              </con:configuration>
+            </con:assertion>
+            <con:assertion type="GroovyScriptAssertion" name="Get By Id Payload Check" id="d488a37e-b0e5-48e4-9895-bc678803e1a5">
+              <con:configuration>
+                <scriptText>import groovy.json.JsonSlurper
+def json = new JsonSlurper().parseText(messageExchange.responseContent)
+assert json.id.toString() == context.expand('${#TestCase#contactId}')
+assert json.email == 'ada.lovelace@example.com'</scriptText>
+              </con:configuration>
+            </con:assertion>
+            <con:credentials>
+              <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+              <con:authType>No Authorization</con:authType>
+            </con:credentials>
+            <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+            <con:jmsPropertyConfig/>
+            <con:parameters>
+              <con:entry key="id" value="${#TestCase#contactId}"/>
+            </con:parameters>
+          </con:restRequest>
+        </con:config>
+      </con:testStep>
+      <con:testStep type="restrequest" name="UpdateContact" id="32043bb4-7da1-4131-9009-2bd72efca2c1">
+        <con:settings/>
+        <con:config service="ContactsService" resourcePath="/contacts/{id}" methodName="UpdateContact" xsi:type="con:RestRequestStep">
+          <con:restRequest name="UpdateContact" mediaType="application/json" sslKeystore="" id="194e04b3-e995-46e8-9e89-b62b447b9e39">
+            <con:settings>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+            </con:settings>
+            <con:endpoint>${#Project#baseUrl}</con:endpoint>
+            <con:request>{
+  "firstName": "Ada",
+  "lastName": "Lovelace",
+  "email": "ada.lovelace@example.com",
+  "address1": "100 Main St",
+  "address2": "Suite 200",
+  "city": "Princeton",
+  "state": "NJ",
+  "zip": "08540",
+  "country": "US",
+  "phone": "555-0199"
+}</con:request>
+            <con:originalUri>http://localhost/contacts/1</con:originalUri>
+            <con:assertion type="Valid HTTP Status Codes" name="Status 200" id="737430fc-9d0b-489f-b5aa-4b27708e9751">
+              <con:settings/>
+              <con:configuration>
+                <codes>200</codes>
+              </con:configuration>
+            </con:assertion>
+            <con:assertion type="GroovyScriptAssertion" name="Updated Payload Check" id="3239ccd3-34d9-4c5f-bb2b-a211941337a8">
+              <con:configuration>
+                <scriptText>import groovy.json.JsonSlurper
+def json = new JsonSlurper().parseText(messageExchange.responseContent)
+assert json.city == 'Princeton'
+assert json.state == 'NJ'
+assert json.phone == '555-0199'</scriptText>
+              </con:configuration>
+            </con:assertion>
+            <con:credentials>
+              <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+              <con:authType>No Authorization</con:authType>
+            </con:credentials>
+            <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+            <con:jmsPropertyConfig/>
+            <con:parameters>
+              <con:entry key="id" value="${#TestCase#contactId}"/>
+            </con:parameters>
+          </con:restRequest>
+        </con:config>
+      </con:testStep>
+      <con:testStep type="restrequest" name="DeleteContact" id="6e24f8f9-0251-4021-9ed1-70783f6e626f">
+        <con:settings/>
+        <con:config service="ContactsService" resourcePath="/contacts/{id}" methodName="DeleteContact" xsi:type="con:RestRequestStep">
+          <con:restRequest name="DeleteContact" mediaType="application/json" sslKeystore="" id="5ec74821-f57d-416a-a4aa-8f41f348d34a">
+            <con:settings>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+            </con:settings>
+            <con:endpoint>${#Project#baseUrl}</con:endpoint>
+            <con:request/>
+            <con:originalUri>http://localhost/contacts/1</con:originalUri>
+            <con:assertion type="Valid HTTP Status Codes" name="Status 204" id="2c113786-65de-417c-8831-1a663690dc14">
+              <con:settings/>
+              <con:configuration>
+                <codes>204</codes>
+              </con:configuration>
+            </con:assertion>
+            <con:credentials>
+              <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+              <con:authType>No Authorization</con:authType>
+            </con:credentials>
+            <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+            <con:jmsPropertyConfig/>
+            <con:parameters>
+              <con:entry key="id" value="${#TestCase#contactId}"/>
+            </con:parameters>
+          </con:restRequest>
+        </con:config>
+      </con:testStep>
+      <con:testStep type="restrequest" name="GetDeletedContact" id="463e4112-af31-415e-a2cb-899751e6eaf2">
+        <con:settings/>
+        <con:config service="ContactsService" resourcePath="/contacts/{id}" methodName="GetContactById" xsi:type="con:RestRequestStep">
+          <con:restRequest name="GetDeletedContact" mediaType="application/json" sslKeystore="" id="c03a5c09-61ea-4722-9c30-68ea80ebbe0e">
+            <con:settings>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+            </con:settings>
+            <con:endpoint>${#Project#baseUrl}</con:endpoint>
+            <con:request/>
+            <con:originalUri>http://localhost/contacts/1</con:originalUri>
+            <con:assertion type="Valid HTTP Status Codes" name="Status 404" id="6a59fd9f-9232-453d-a6dc-1eff7935658b">
+              <con:settings/>
+              <con:configuration>
+                <codes>404</codes>
+              </con:configuration>
+            </con:assertion>
+            <con:credentials>
+              <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+              <con:authType>No Authorization</con:authType>
+            </con:credentials>
+            <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+            <con:jmsPropertyConfig/>
+            <con:parameters>
+              <con:entry key="id" value="${#TestCase#contactId}"/>
+            </con:parameters>
+          </con:restRequest>
+        </con:config>
+      </con:testStep>
+      <con:properties>
+        <con:property>
+          <con:name>contactId</con:name>
+          <con:value>1</con:value>
+        </con:property>
+      </con:properties>
+      <con:reportParameters/>
+    </con:testCase>
+    <con:properties/>
+    <con:reportParameters/>
+  </con:testSuite>
+  <con:requirements/>
+  <con:properties>
+    <con:property>
+      <con:name>baseUrl</con:name>
+      <con:value>http://localhost:8080</con:value>
+    </con:property>
+  </con:properties>
+  <con:wssContainer/>
+  <con:databaseConnectionContainer/>
+  <con:jmsConnectionContainer/>
+  <con:oAuth2ProfileContainer/>
+  <con:oAuth1ProfileContainer/>
+  <con:reporting>
+    <con:reportTemplates/>
+    <con:xmlTemplates/>
+    <con:parameters/>
+  </con:reporting>
+  <con:authRepository/>
+  <con:tags/>
+</con:soapui-project>
